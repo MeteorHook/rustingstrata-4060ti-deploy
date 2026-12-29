@@ -28,22 +28,25 @@ D:\RustingStrata\rustingstrata.exe serve --gpu --backend vulkan `
   --model "D:\Strata\models\Qwen4-35B-A3B-Rebel-Think-Q3_K_S.gguf" `
   --alias qwen4-35b-rebel `
   --addr 127.0.0.1:8081 `
-  --parallel 1 --kv q8 --vram-margin 384 `
-  --chunk 1024 --cache-ram 1024 `
-  --ctx 32768 --mtp 2
+  --parallel 1 --kv q8 --vram-margin 768 `
+  --chunk 2048 --cache-ram 4096 `
+  --ctx 73728 --mtp 2
 ```
 
-### 参数说明
+### 参数说明（2026-12-29 档位调优后）
 
 | 参数 | 作用 |
 |------|------|
 | `--backend vulkan` | Vulkan 而非 CUDA，免去 NVRTC 依赖 |
-| `--ctx 32768` | 32K 上下文 |
-| `--kv q8` | KV cache 8bit 量化，省显存 |
-| `--vram-margin 384` | 预留 384MB 显存余量，防 OOM |
-| `--chunk 1024` / `--cache-ram 1024` | 分块加载 + 1GB RAM 缓存 |
-| `--mtp 2` | 多 token 预测深度 2（提速核心项） |
+| `--ctx 73728` | 72K 上下文（实测甜点档，decode 88.9 tok/s） |
+| `--kv q8` | KV cache 8bit 量化（72K 档仅 810MB，q8 与 q4 同速，取精度） |
+| `--vram-margin 768` | 显存余量；384 会超卖导致 Vulkan device lost |
+| `--chunk 2048` | prefill 分块 |
+| `--cache-ram 4096` | 4GB RAM 缓存（专家流式补读） |
+| `--mtp 2` | 多 token 预测深度 2（接受率 ~87%） |
 | `--parallel 1` | 单并发，独占显存 |
+
+调优过程与 32K/72K/96K 对比见 [02-benchmarks.md](02-benchmarks.md)。
 
 ### 启动验收
 

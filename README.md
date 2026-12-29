@@ -14,9 +14,9 @@
 |------|------|
 | 模型 | **Qwen4-35B-A3B** Rebel-Think（35B 总参 / 3B 激活 MoE），`Q3_K_S` GGUF |
 | 引擎 | **RustingStrata 1.9.1**（42MB 单文件，Vulkan 后端，无需 NVRTC） |
-| 上下文 | **32K 日常** |
+| 上下文 | **72K**（`--ctx 73728`，KV q8） |
 | 服务 | OpenAI 兼容 API，`127.0.0.1:8081`，登录自启（计划任务） |
-| 实测 | 无 MTP 热稳态 **42.5 tok/s** → `--mtp 2` **57.8 tok/s**（+36%） |
+| 实测 | 72K decode **88.9 tok/s**（MTP2 + q8 KV），prefill 921 tok/s；初配 32K 为 57.8 |
 | 结论 | Niko1221 Strata 白名单拒绝的 Rebel Q3_K_S，RustingStrata 直接接受并跑通 |
 
 **从零重建**：见 [REBUILD.md](REBUILD.md)。

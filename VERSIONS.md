@@ -2,7 +2,7 @@
 
 | 版本 | 时间 | 模型 / 引擎 | 上下文 | 一句话 |
 |------|------|------------|--------|--------|
-| **v1.0.0** | 2026-12-29 | Qwen4-35B-A3B Rebel-Think `Q3_K_S` + RustingStrata 1.9.1 Vulkan + MTP2 | 32K | 白名单外 GGUF 首次跑通；32K 热稳态 57.8 tok/s（MTP2） |
+| **v1.0.0** | 2026-12-29 | Qwen4-35B-A3B Rebel-Think `Q3_K_S` + RustingStrata 1.9.1 Vulkan + MTP2 | **72K** | 白名单外 GGUF 首次跑通；当日调优 32K→72K，**72K decode 88.9 tok/s（q8 KV，prefill 921）** |
 
 ## 路线选型（v1.0.0 决策记录）
 

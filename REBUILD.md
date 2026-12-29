@@ -36,7 +36,7 @@ powershell -File versions\v1.0.0-qwen4-35b-rustingstrata-2026-12\scripts\serve.p
 ```
 
 参数要点（完整说明见 01-deploy.md）：
-`--backend vulkan --ctx 32768 --kv q8 --vram-margin 384 --chunk 1024 --cache-ram 1024 --mtp 2 --addr 127.0.0.1:8081`
+`--backend vulkan --ctx 73728 --kv q8 --vram-margin 768 --chunk 2048 --cache-ram 4096 --mtp 2 --addr 127.0.0.1:8081`
 
 ## 5. 验收清单
 
@@ -44,9 +44,9 @@ powershell -File versions\v1.0.0-qwen4-35b-rustingstrata-2026-12\scripts\serve.p
 |------|------|------|
 | 引擎识别 | 启动日志 | Vulkan 识别 4060 Ti，模型被接受 |
 | 服务存活 | `curl http://127.0.0.1:8081/health` | 200 |
-| 模型列表 | `curl http://127.0.0.1:8081/v1/models` | 200，含 `qwen4-35b-rebel`，`n_ctx: 32768` |
-| 首请求 | chat/completions 短请求 | 正常返回（冷启动约 20+ tok/s） |
-| 热稳态 | 长文生成（max_tokens ≥ 800） | MTP2 下 **≥ 54 tok/s** |
+| 模型列表 | `curl http://127.0.0.1:8081/v1/models` | 200，含 `qwen4-35b-rebel`，`n_ctx: 73728` |
+| 首请求 | chat/completions 短请求 | 正常返回（冷启动约 13–24 tok/s，模型加载期） |
+| 热稳态 | 长文生成（max_tokens ≥ 800） | MTP2 下 **≥ 80 tok/s** |
 
 注意：本机走系统代理时，curl 访问 127.0.0.1 需加 `--noproxy "*"`。
 
