@@ -1,0 +1,5 @@
+# 权重、引擎、日志不入库（重建见 REBUILD.md）
+models/
+engines/
+logs/
+*.gguf
