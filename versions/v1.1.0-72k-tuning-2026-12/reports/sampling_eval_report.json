@@ -1,0 +1,764 @@
+{
+ "qwen-official": {
+  "params": {
+   "temperature": 1.0,
+   "top_p": 0.95,
+   "top_k": 20,
+   "min_p": 0
+  },
+  "pass_rate": 0.867,
+  "med_think": 92.0,
+  "truncated": 0,
+  "errors": 0,
+  "rows": [
+   {
+    "tag": "json:search_web",
+    "rep": 0,
+    "ok": true,
+    "think_tokens": 134,
+    "finish": "stop",
+    "seconds": 6.9
+   },
+   {
+    "tag": "json:search_web",
+    "rep": 1,
+    "ok": true,
+    "think_tokens": 164,
+    "finish": "stop",
+    "seconds": 4.6
+   },
+   {
+    "tag": "json:search_web",
+    "rep": 2,
+    "ok": false,
+    "think_tokens": 244,
+    "finish": "stop",
+    "seconds": 6.6
+   },
+   {
+    "tag": "json:run_sql",
+    "rep": 0,
+    "ok": true,
+    "think_tokens": 212,
+    "finish": "stop",
+    "seconds": 6.2
+   },
+   {
+    "tag": "json:run_sql",
+    "rep": 1,
+    "ok": true,
+    "think_tokens": 231,
+    "finish": "stop",
+    "seconds": 5.1
+   },
+   {
+    "tag": "json:run_sql",
+    "rep": 2,
+    "ok": true,
+    "think_tokens": 141,
+    "finish": "stop",
+    "seconds": 3.5
+   },
+   {
+    "tag": "json:send_email",
+    "rep": 0,
+    "ok": true,
+    "think_tokens": 176,
+    "finish": "stop",
+    "seconds": 6.2
+   },
+   {
+    "tag": "json:send_email",
+    "rep": 1,
+    "ok": true,
+    "think_tokens": 152,
+    "finish": "stop",
+    "seconds": 4.2
+   },
+   {
+    "tag": "json:send_email",
+    "rep": 2,
+    "ok": true,
+    "think_tokens": 75,
+    "finish": "stop",
+    "seconds": 2.8
+   },
+   {
+    "tag": "json:create_file",
+    "rep": 0,
+    "ok": false,
+    "think_tokens": 274,
+    "finish": "stop",
+    "seconds": 9.9
+   },
+   {
+    "tag": "json:create_file",
+    "rep": 1,
+    "ok": false,
+    "think_tokens": 300,
+    "finish": "stop",
+    "seconds": 9.4
+   },
+   {
+    "tag": "json:create_file",
+    "rep": 2,
+    "ok": false,
+    "think_tokens": 207,
+    "finish": "stop",
+    "seconds": 6.8
+   },
+   {
+    "tag": "json:literal",
+    "rep": 0,
+    "ok": true,
+    "think_tokens": 99,
+    "finish": "stop",
+    "seconds": 2.9
+   },
+   {
+    "tag": "json:literal",
+    "rep": 1,
+    "ok": true,
+    "think_tokens": 85,
+    "finish": "stop",
+    "seconds": 1.9
+   },
+   {
+    "tag": "json:literal",
+    "rep": 2,
+    "ok": true,
+    "think_tokens": 32,
+    "finish": "stop",
+    "seconds": 0.9
+   },
+   {
+    "tag": "code:def is_leap",
+    "rep": 0,
+    "ok": true,
+    "think_tokens": 64,
+    "finish": "stop",
+    "seconds": 4.1
+   },
+   {
+    "tag": "code:def is_leap",
+    "rep": 1,
+    "ok": true,
+    "think_tokens": 35,
+    "finish": "stop",
+    "seconds": 1.8
+   },
+   {
+    "tag": "code:def is_leap",
+    "rep": 2,
+    "ok": true,
+    "think_tokens": 50,
+    "finish": "stop",
+    "seconds": 2.0
+   },
+   {
+    "tag": "code:404",
+    "rep": 0,
+    "ok": true,
+    "think_tokens": 389,
+    "finish": "stop",
+    "seconds": 11.5
+   },
+   {
+    "tag": "code:404",
+    "rep": 1,
+    "ok": true,
+    "think_tokens": 84,
+    "finish": "stop",
+    "seconds": 2.0
+   },
+   {
+    "tag": "code:404",
+    "rep": 2,
+    "ok": true,
+    "think_tokens": 289,
+    "finish": "stop",
+    "seconds": 6.8
+   },
+   {
+    "tag": "code:timedelta",
+    "rep": 0,
+    "ok": true,
+    "think_tokens": 80,
+    "finish": "stop",
+    "seconds": 4.0
+   },
+   {
+    "tag": "code:timedelta",
+    "rep": 1,
+    "ok": true,
+    "think_tokens": 78,
+    "finish": "stop",
+    "seconds": 2.8
+   },
+   {
+    "tag": "code:timedelta",
+    "rep": 2,
+    "ok": true,
+    "think_tokens": 108,
+    "finish": "stop",
+    "seconds": 3.5
+   },
+   {
+    "tag": "short:2",
+    "rep": 0,
+    "ok": true,
+    "think_tokens": 7,
+    "finish": "stop",
+    "seconds": 1.2
+   },
+   {
+    "tag": "short:2",
+    "rep": 1,
+    "ok": true,
+    "think_tokens": 57,
+    "finish": "stop",
+    "seconds": 1.7
+   },
+   {
+    "tag": "short:2",
+    "rep": 2,
+    "ok": true,
+    "think_tokens": 29,
+    "finish": "stop",
+    "seconds": 1.7
+   },
+   {
+    "tag": "short:OK",
+    "rep": 0,
+    "ok": true,
+    "think_tokens": 10,
+    "finish": "stop",
+    "seconds": 0.6
+   },
+   {
+    "tag": "short:OK",
+    "rep": 1,
+    "ok": true,
+    "think_tokens": 10,
+    "finish": "stop",
+    "seconds": 0.4
+   },
+   {
+    "tag": "short:OK",
+    "rep": 2,
+    "ok": true,
+    "think_tokens": 19,
+    "finish": "stop",
+    "seconds": 0.5
+   }
+  ]
+ },
+ "conservative": {
+  "params": {
+   "temperature": 0.7,
+   "top_p": 0.8,
+   "top_k": 20,
+   "min_p": 0
+  },
+  "pass_rate": 0.9,
+  "med_think": 65.0,
+  "truncated": 0,
+  "errors": 0,
+  "rows": [
+   {
+    "tag": "json:search_web",
+    "rep": 0,
+    "ok": true,
+    "think_tokens": 150,
+    "finish": "stop",
+    "seconds": 4.1
+   },
+   {
+    "tag": "json:search_web",
+    "rep": 1,
+    "ok": true,
+    "think_tokens": 105,
+    "finish": "stop",
+    "seconds": 3.1
+   },
+   {
+    "tag": "json:search_web",
+    "rep": 2,
+    "ok": true,
+    "think_tokens": 66,
+    "finish": "stop",
+    "seconds": 1.8
+   },
+   {
+    "tag": "json:run_sql",
+    "rep": 0,
+    "ok": true,
+    "think_tokens": 227,
+    "finish": "stop",
+    "seconds": 5.1
+   },
+   {
+    "tag": "json:run_sql",
+    "rep": 1,
+    "ok": true,
+    "think_tokens": 209,
+    "finish": "stop",
+    "seconds": 5.4
+   },
+   {
+    "tag": "json:run_sql",
+    "rep": 2,
+    "ok": true,
+    "think_tokens": 167,
+    "finish": "stop",
+    "seconds": 3.2
+   },
+   {
+    "tag": "json:send_email",
+    "rep": 0,
+    "ok": true,
+    "think_tokens": 156,
+    "finish": "stop",
+    "seconds": 4.2
+   },
+   {
+    "tag": "json:send_email",
+    "rep": 1,
+    "ok": true,
+    "think_tokens": 134,
+    "finish": "stop",
+    "seconds": 3.5
+   },
+   {
+    "tag": "json:send_email",
+    "rep": 2,
+    "ok": true,
+    "think_tokens": 118,
+    "finish": "stop",
+    "seconds": 2.9
+   },
+   {
+    "tag": "json:create_file",
+    "rep": 0,
+    "ok": false,
+    "think_tokens": 197,
+    "finish": "stop",
+    "seconds": 6.2
+   },
+   {
+    "tag": "json:create_file",
+    "rep": 1,
+    "ok": false,
+    "think_tokens": 233,
+    "finish": "stop",
+    "seconds": 6.6
+   },
+   {
+    "tag": "json:create_file",
+    "rep": 2,
+    "ok": false,
+    "think_tokens": 200,
+    "finish": "stop",
+    "seconds": 7.6
+   },
+   {
+    "tag": "json:literal",
+    "rep": 0,
+    "ok": true,
+    "think_tokens": 102,
+    "finish": "stop",
+    "seconds": 2.3
+   },
+   {
+    "tag": "json:literal",
+    "rep": 1,
+    "ok": true,
+    "think_tokens": 101,
+    "finish": "stop",
+    "seconds": 2.0
+   },
+   {
+    "tag": "json:literal",
+    "rep": 2,
+    "ok": true,
+    "think_tokens": 113,
+    "finish": "stop",
+    "seconds": 2.2
+   },
+   {
+    "tag": "code:def is_leap",
+    "rep": 0,
+    "ok": true,
+    "think_tokens": 62,
+    "finish": "stop",
+    "seconds": 2.4
+   },
+   {
+    "tag": "code:def is_leap",
+    "rep": 1,
+    "ok": true,
+    "think_tokens": 23,
+    "finish": "stop",
+    "seconds": 1.9
+   },
+   {
+    "tag": "code:def is_leap",
+    "rep": 2,
+    "ok": true,
+    "think_tokens": 23,
+    "finish": "stop",
+    "seconds": 1.7
+   },
+   {
+    "tag": "code:404",
+    "rep": 0,
+    "ok": true,
+    "think_tokens": 63,
+    "finish": "stop",
+    "seconds": 1.9
+   },
+   {
+    "tag": "code:404",
+    "rep": 1,
+    "ok": true,
+    "think_tokens": 64,
+    "finish": "stop",
+    "seconds": 1.6
+   },
+   {
+    "tag": "code:404",
+    "rep": 2,
+    "ok": true,
+    "think_tokens": 55,
+    "finish": "stop",
+    "seconds": 1.5
+   },
+   {
+    "tag": "code:timedelta",
+    "rep": 0,
+    "ok": true,
+    "think_tokens": 55,
+    "finish": "stop",
+    "seconds": 2.2
+   },
+   {
+    "tag": "code:timedelta",
+    "rep": 1,
+    "ok": true,
+    "think_tokens": 59,
+    "finish": "stop",
+    "seconds": 2.1
+   },
+   {
+    "tag": "code:timedelta",
+    "rep": 2,
+    "ok": true,
+    "think_tokens": 56,
+    "finish": "stop",
+    "seconds": 2.0
+   },
+   {
+    "tag": "short:2",
+    "rep": 0,
+    "ok": true,
+    "think_tokens": 8,
+    "finish": "stop",
+    "seconds": 0.7
+   },
+   {
+    "tag": "short:2",
+    "rep": 1,
+    "ok": true,
+    "think_tokens": 30,
+    "finish": "stop",
+    "seconds": 1.0
+   },
+   {
+    "tag": "short:2",
+    "rep": 2,
+    "ok": true,
+    "think_tokens": 34,
+    "finish": "stop",
+    "seconds": 1.1
+   },
+   {
+    "tag": "short:OK",
+    "rep": 0,
+    "ok": true,
+    "think_tokens": 10,
+    "finish": "stop",
+    "seconds": 0.4
+   },
+   {
+    "tag": "short:OK",
+    "rep": 1,
+    "ok": true,
+    "think_tokens": 10,
+    "finish": "stop",
+    "seconds": 0.4
+   },
+   {
+    "tag": "short:OK",
+    "rep": 2,
+    "ok": true,
+    "think_tokens": 10,
+    "finish": "stop",
+    "seconds": 0.3
+   }
+  ]
+ },
+ "greedy": {
+  "params": {
+   "temperature": 0.0,
+   "top_p": 1.0,
+   "top_k": 0,
+   "min_p": 0
+  },
+  "pass_rate": 0.867,
+  "med_think": 101.0,
+  "truncated": 0,
+  "errors": 0,
+  "rows": [
+   {
+    "tag": "json:search_web",
+    "rep": 0,
+    "ok": false,
+    "think_tokens": 144,
+    "finish": "stop",
+    "seconds": 4.5
+   },
+   {
+    "tag": "json:search_web",
+    "rep": 1,
+    "ok": true,
+    "think_tokens": 134,
+    "finish": "stop",
+    "seconds": 2.8
+   },
+   {
+    "tag": "json:search_web",
+    "rep": 2,
+    "ok": true,
+    "think_tokens": 128,
+    "finish": "stop",
+    "seconds": 2.6
+   },
+   {
+    "tag": "json:run_sql",
+    "rep": 0,
+    "ok": true,
+    "think_tokens": 236,
+    "finish": "stop",
+    "seconds": 4.6
+   },
+   {
+    "tag": "json:run_sql",
+    "rep": 1,
+    "ok": true,
+    "think_tokens": 187,
+    "finish": "stop",
+    "seconds": 3.8
+   },
+   {
+    "tag": "json:run_sql",
+    "rep": 2,
+    "ok": true,
+    "think_tokens": 262,
+    "finish": "stop",
+    "seconds": 4.6
+   },
+   {
+    "tag": "json:send_email",
+    "rep": 0,
+    "ok": true,
+    "think_tokens": 120,
+    "finish": "stop",
+    "seconds": 3.9
+   },
+   {
+    "tag": "json:send_email",
+    "rep": 1,
+    "ok": true,
+    "think_tokens": 139,
+    "finish": "stop",
+    "seconds": 3.4
+   },
+   {
+    "tag": "json:send_email",
+    "rep": 2,
+    "ok": true,
+    "think_tokens": 149,
+    "finish": "stop",
+    "seconds": 3.5
+   },
+   {
+    "tag": "json:create_file",
+    "rep": 0,
+    "ok": false,
+    "think_tokens": 222,
+    "finish": "stop",
+    "seconds": 7.5
+   },
+   {
+    "tag": "json:create_file",
+    "rep": 1,
+    "ok": false,
+    "think_tokens": 236,
+    "finish": "stop",
+    "seconds": 6.6
+   },
+   {
+    "tag": "json:create_file",
+    "rep": 2,
+    "ok": false,
+    "think_tokens": 236,
+    "finish": "stop",
+    "seconds": 6.3
+   },
+   {
+    "tag": "json:literal",
+    "rep": 0,
+    "ok": true,
+    "think_tokens": 53,
+    "finish": "stop",
+    "seconds": 1.3
+   },
+   {
+    "tag": "json:literal",
+    "rep": 1,
+    "ok": true,
+    "think_tokens": 114,
+    "finish": "stop",
+    "seconds": 2.6
+   },
+   {
+    "tag": "json:literal",
+    "rep": 2,
+    "ok": true,
+    "think_tokens": 71,
+    "finish": "stop",
+    "seconds": 1.6
+   },
+   {
+    "tag": "code:def is_leap",
+    "rep": 0,
+    "ok": true,
+    "think_tokens": 39,
+    "finish": "stop",
+    "seconds": 2.4
+   },
+   {
+    "tag": "code:def is_leap",
+    "rep": 1,
+    "ok": true,
+    "think_tokens": 52,
+    "finish": "stop",
+    "seconds": 1.9
+   },
+   {
+    "tag": "code:def is_leap",
+    "rep": 2,
+    "ok": true,
+    "think_tokens": 33,
+    "finish": "stop",
+    "seconds": 1.5
+   },
+   {
+    "tag": "code:404",
+    "rep": 0,
+    "ok": true,
+    "think_tokens": 260,
+    "finish": "stop",
+    "seconds": 6.5
+   },
+   {
+    "tag": "code:404",
+    "rep": 1,
+    "ok": true,
+    "think_tokens": 145,
+    "finish": "stop",
+    "seconds": 3.5
+   },
+   {
+    "tag": "code:404",
+    "rep": 2,
+    "ok": true,
+    "think_tokens": 72,
+    "finish": "stop",
+    "seconds": 1.8
+   },
+   {
+    "tag": "code:timedelta",
+    "rep": 0,
+    "ok": true,
+    "think_tokens": 82,
+    "finish": "stop",
+    "seconds": 3.1
+   },
+   {
+    "tag": "code:timedelta",
+    "rep": 1,
+    "ok": true,
+    "think_tokens": 82,
+    "finish": "stop",
+    "seconds": 3.2
+   },
+   {
+    "tag": "code:timedelta",
+    "rep": 2,
+    "ok": true,
+    "think_tokens": 88,
+    "finish": "stop",
+    "seconds": 2.8
+   },
+   {
+    "tag": "short:2",
+    "rep": 0,
+    "ok": true,
+    "think_tokens": 55,
+    "finish": "stop",
+    "seconds": 1.9
+   },
+   {
+    "tag": "short:2",
+    "rep": 1,
+    "ok": true,
+    "think_tokens": 28,
+    "finish": "stop",
+    "seconds": 1.2
+   },
+   {
+    "tag": "short:2",
+    "rep": 2,
+    "ok": true,
+    "think_tokens": 7,
+    "finish": "stop",
+    "seconds": 0.6
+   },
+   {
+    "tag": "short:OK",
+    "rep": 0,
+    "ok": true,
+    "think_tokens": 12,
+    "finish": "stop",
+    "seconds": 0.4
+   },
+   {
+    "tag": "short:OK",
+    "rep": 1,
+    "ok": true,
+    "think_tokens": 12,
+    "finish": "stop",
+    "seconds": 0.4
+   },
+   {
+    "tag": "short:OK",
+    "rep": 2,
+    "ok": true,
+    "think_tokens": 12,
+    "finish": "stop",
+    "seconds": 0.4
+   }
+  ]
+ }
+}

@@ -8,16 +8,17 @@
 
 参考模式：[zkkk9555/local_model](https://github.com/zkkk9555/local_model)（同款 4060 Ti 8GB 的岁月史书）。
 
-## 现在（v1.0.0 · 2026-12-29）
+## 现在（v1.1.0 · 2026-12-31）
 
 | 项 | 内容 |
 |------|------|
 | 模型 | **Qwen4-35B-A3B** Rebel-Think（35B 总参 / 3B 激活 MoE），`Q3_K_S` GGUF |
-| 引擎 | **RustingStrata 1.9.1**（42MB 单文件，Vulkan 后端，无需 NVRTC） |
-| 上下文 | **72K**（`--ctx 73728`，KV q8） |
-| 服务 | OpenAI 兼容 API，`127.0.0.1:8081`，登录自启（计划任务） |
-| 实测 | 72K decode **88.9 tok/s**（MTP2 + q8 KV），prefill 921 tok/s；初配 32K 为 57.8 |
-| 结论 | Niko1221 Strata 白名单拒绝的 Rebel Q3_K_S，RustingStrata 直接接受并跑通 |
+| 引擎 | **RustingStrata 1.9.1**（Vulkan，MTP2，`--threads 8`） |
+| 上下文 | **72K**（`--ctx 73728`，KV q8）；超长会话由 ContextGuardian（8786）压缩后转发 |
+| 服务 | OpenAI 兼容 API，`127.0.0.1:8081`；懒加载自启（router 声明，开机不装模型）+ `--auto-unload 600` 闲置卸显存 |
+| 采样 | 服务端锁定保守档：`t0.7 / p0.8 / k20 / min_p 0 / --force-sampling / --reasoning-effort low`（评测 90% 通过，思考 token 最少） |
+| 实测 | 72K decode **92.8 tok/s**（v1.0.0 为 88.9，初配 32K 为 57.8），浅上下文峰值 100.6 |
+| 结论 | 128K 原生档全维度慢于 72K（深 78.1 / 浅 90.9，TTFT 166s），超大上下文走压缩代理而非扩档位 |
 
 **从零重建**：见 [REBUILD.md](REBUILD.md)。
 **版本时间线**：见 [VERSIONS.md](VERSIONS.md)。
@@ -32,13 +33,17 @@ rustingstrata-4060ti-deploy/
 ├── hardware/            ← 机器硬件档案（只增不改）
 │   └── 2026-12-29-rtx4060ti-8g.md
 └── versions/
-    └── v1.0.0-qwen4-35b-rustingstrata-2026-12/
-        ├── README.md         ← 本版本总览
-        ├── 01-deploy.md      ← 完整部署过程
-        ├── 02-benchmarks.md  ← 实测数据
-        ├── 03-findings.md    ← 踩坑与结论
-        ├── scripts/          ← 启动 / 自启注册 / 引擎下载
-        └── reports/          ← 原始实测记录
+    ├── v1.0.0-qwen4-35b-rustingstrata-2026-12/
+    │   ├── README.md         ← 本版本总览
+    │   ├── 01-deploy.md      ← 完整部署过程
+    │   ├── 02-benchmarks.md  ← 实测数据
+    │   ├── 03-findings.md    ← 踩坑与结论
+    │   ├── scripts/          ← 启动 / 自启注册 / 引擎下载
+    │   └── reports/          ← 原始实测记录
+    └── v1.1.0-72k-tuning-2026-12/
+        ├── README.md         ← 调优二轮：threads/采样/懒加载/代理
+        ├── scripts/          ← 现行启动脚本 + router 声明文件
+        └── reports/          ← 线程/档位/采样评测原始数据
 ```
 
 > 注意：`models/`、`engines/`、`logs/` 被 .gitignore 排除，**仓库不含任何权重或二进制**。重建时按 [REBUILD.md](REBUILD.md) 重新下载。
