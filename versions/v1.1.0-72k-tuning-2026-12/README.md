@@ -55,6 +55,17 @@ i5-12600KF（6P+4E，16 逻辑线程）。72K q8 KV MTP2、pp=69632 tg 256：
 踩坑：设完用户级环境变量后，计划任务拉起的旧进程读不到新值，必须杀掉 `context-guardian` 进程重启，再用 `context-guardian-doctor` 验证 `num_ctx 73728`。
 - **踩坑**：改自启命令后旧进程可能残留占用 8081，导致新任务静默失败——注册后必须 `Stop-Process -Name rustingstrata` 清理再验证。
 
+### 5. MTP 复测（2026-12-31，72K q8 threads8，pp=69632 tg 256）
+
+| `--mtp` | decode | prefill | 草稿接受率 | 专家命中率 |
+|---|---|---|---|---|
+| 0（关闭） | 21.0 tok/s | 507.7 | — | 93.9% |
+| 1 | 55.4 tok/s | 589.1 | 128/128 (100%) | 91.5% |
+| **2** | **84.4 tok/s** | **750.9** | 162/186 (87.1%) | 88.7% |
+| 3 | 42.4 tok/s | 580.8 | 163/279 (58.4%) | 85.3% |
+
+**mtp2 确认最优**：mtp3 接受率坍塌到 58% 白烧验证步、decode 腰斩；关闭 MTP 仅 21 tok/s（mtp2 的 1/4）。论坛帖"8GB 混合卸载别开 MTP"在 Vulkan 后端不成立（该结论基于 CUDA）。原始 JSON：`reports/bench_mtp_{0,1,2,3}.json`。
+
 ## 落地配置（当前运行中）
 
 ```
@@ -75,4 +86,5 @@ rustingstrata.exe serve --gpu --backend vulkan --router D:\Strata\router.strata
 
 - `bench_threads_{6,8,16}.json` — 线程对比原始数据
 - `bench_{72k_shallow,128k_shallow,128k_deep}.json` — 档位对比原始数据
+- `bench_mtp_{0,1,2,3}.json` — MTP 复测原始数据
 - `sampling_eval.py` / `sampling_eval_report.json` — 采样评测脚本与明细
