@@ -40,6 +40,19 @@ i5-12600KF（6P+4E，16 逻辑线程）。72K q8 KV MTP2、pp=69632 tg 256：
 - **懒加载**：serve 去掉 `--model`，用 `--router D:\Strata\router.strata` 声明模型路径（见 scripts/router.strata）。开机起服务不占显存，首个聊天请求按需加载。
 - **`--auto-unload 600`**：闲置 10 分钟卸载显存（7691 MiB → 919 MiB，实测），新请求自动唤醒。
 - **架构**：客户端 → ContextGuardian（8786，长会话压缩 + recall，fail open）→ RustingStrata（8081）。压缩代理只改写上行上下文，不影响采样链路，采样参数无需因代理重测。
+
+#### ContextGuardian 环境参数（2026-12-31 校准，用户级环境变量）
+
+| 参数 | 值 | 说明 |
+|---|---|---|
+| `GUARDIAN_NUM_CTX` | 73728 | 与引擎 `--ctx 73728` 严格一致（默认 32768 会提前一半压缩） |
+| `GUARDIAN_CHARS_PER_TOKEN` | **2.3** | token 估算校准：默认 3.5 是英文值，中文会话会低估约 2 倍导致压缩过晚；2.3 为"中文+代码混合负载"折中（纯中文建议 1.8，纯代码可 3.0+） |
+| `GUARDIAN_SUMMARY_REASONING_EFFORT` | low | 摘要请求锁定低思考档 |
+| `GUARDIAN_COMPACT_THRESHOLD` | 0.85 | 窗口 85% 触发压缩（默认值） |
+| `GUARDIAN_RESERVE_OUTPUT` | 8192 | 压缩摘要输出预留（默认值） |
+| `GUARDIAN_UPSTREAM_TIMEOUT` | 600s（默认） | 60K 转录摘要约 90s，充裕 |
+
+踩坑：设完用户级环境变量后，计划任务拉起的旧进程读不到新值，必须杀掉 `context-guardian` 进程重启，再用 `context-guardian-doctor` 验证 `num_ctx 73728`。
 - **踩坑**：改自启命令后旧进程可能残留占用 8081，导致新任务静默失败——注册后必须 `Stop-Process -Name rustingstrata` 清理再验证。
 
 ## 落地配置（当前运行中）
